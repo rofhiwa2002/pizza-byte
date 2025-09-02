@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PizzaByte | Future of Pizza</title>
+
+  <!-- Google Fonts: Sci-Fi Style -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      font-family: 'Orbitron', sans-serif;
+      background: radial-gradient(ellipse at center, #000 0%, #0a0a0a 100%);
+      color: #00ffe7;
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Glitch background animation */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 255, 231, 0.05) 3px
+      );
+      z-index: -1;
+      animation: glitchBg 4s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes glitchBg {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 100px; }
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: rgba(0, 0, 0, 0.8);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 30px;
+      border-bottom: 2px solid #00ffe7;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #00ffe7;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px #00ffe7;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .navbar .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 16px;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    .navbar .nav-links a:hover {
+      color: #00ffe7;
+      text-shadow: 0 0 5px #00ffe7;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background-color: #00ffe7;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background-color: #111;
+        width: 100%;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        padding: 20px 0;
+        border-top: 1px solid #00ffe7;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 100px 30px;
+      text-align: center;
+      background: linear-gradient(180deg, #000 0%, #111 100%);
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      color: #00ffe7;
+      text-shadow: 0 0 20px #00ffe7;
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin-top: 20px;
+      color: #ccc;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-button {
+      margin-top: 40px;
+      padding: 12px 30px;
+      font-size: 18px;
+      border: 2px solid #00ffe7;
+      background: transparent;
+      color: #00ffe7;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-shadow: 0 0 10px #00ffe7;
+    }
+
+    .cta-button:hover {
+      background-color: #00ffe7;
+      color: #000;
+      box-shadow: 0 0 15px #00ffe7;
+    }
+
+    /* Glowing Section */
+    section {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    section h2 {
+      font-size: 36px;
+      color: #00ffe7;
+      margin-bottom: 20px;
+      text-shadow: 0 0 15px #00ffe7;
+    }
+
+    section p {
+      font-size: 18px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">🍕 PizzaByte</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#tech">Tech</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h1>Welcome to PizzaByte</h1>
+    <p>Fusion of AI, automation, and hand-tossed perfection. The future of pizza is here — hot, smart, and delivered fast.</p>
+    <button class="cta-button">Order Now</button>
+  </section>
+
+  <!-- Tech Section -->
+  <section id="tech">
+    <h2>🍕 Powered by AI & Robotics</h2>
+    <p>Smart ovens, drone delivery, and data-driven flavor combinations. Our kitchen is smarter than your phone.</p>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>💾 About PizzaByte</h2>
+    <p>Started in 2042 by food scientists and rogue developers, PizzaByte was built on one question: what if pizza ran on code?</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>📡 Connect With Us</h2>
+    <p>Have feedback, partnership proposals, or pizza tech ideas? Let’s connect across the galaxy.</p>
+  </section>
+
+  <!-- JS for Hamburger -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
